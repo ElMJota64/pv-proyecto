@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- Práctica Pantalla principal · Programación Visual BT_COMP_5 · ALUMNA · Proyecto: (sin nombre) · Misiones 0/6 · Autoevaluación 3.0/10 · 7/12/2026, 2:07:37 p.m. -->
+<html lang="es">
+<head>
+  <meta name="alumno" content="PVEI4IYM">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cambiar contraseña</title>
+  <style>
+    :root {
+      --primario: #67346F;
+      --fondo:  #67346F, #021156, #870021, #723771;
+      --texto: #1f71e4;
+      --error: #0f3a96;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, "Segoe UI", Arial, sans-serif;
+      color: var(--texto);
+      background: linear-gradient(135deg, var(--fondo), #abf2f765);
+    }
+    main {
+      width: 100%;
+      max-width: 400px;
+      padding: 32px;
+      background: #c7c3ff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+    }
+    h1 { margin: 0 0 16px; }
+    .logo { font-size: 44px; text-align: center; margin-bottom: 8px; }
+
+    * { box-sizing: border-box; }
+    label { display: block; margin: 14px 0 6px; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #f38dee;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    input:focus { outline: 3px solid #873aeb; border-color: var(--primario); }
+    button[type=submit] {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--primario);
+      color: #f58fdf;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button[type=submit]:hover { filter: brightness(1.15); }
+    #aviso { min-height: 1.4em; color: var(--error); font-weight: 600; margin-bottom: 0; }
+
+    @media (max-width: 480px) {
+      main { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo" aria-hidden="true">🎓</div>
+
+    <h1>Cambiar contraseña</h1>
+    <form id="recuperar" novalidate>
+      <label for="correo">Correo electrónico</label>
+      <input type="email" id="correo" name="correo" placeholder="ana@correo.com" autocomplete="email" required>
+
+      <button type="submit">Enviar</button>
+      <p id="aviso" role="alert" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById('recuperar');
+    const correo = document.getElementById('correo');
+    const aviso = document.getElementById('aviso');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      aviso.style.color = '';
+      
+      const esCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!esCorreo.test(correo.value.trim())) {
+        aviso.textContent = '⚠️ Escribe un correo válido, por ejemplo ana@correo.com';
+        correo.focus();
+        return;
+      }
+
+      aviso.style.color = 'green';
+      aviso.textContent = '✅ Te enviamos un enlace para cambiar tu contraseña';
+    });
+  </script>
+</body>
+</html>
